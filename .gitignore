@@ -1,0 +1,8 @@
+Software\ Engineer\ Screening\ Task.pdf
+
+## backend
+backend/projects/__pycache__
+backend/pms/__pycache__
+backend/pms/migrations
+backend/pms/venv
+backend/projects/migrations/__pycache__
