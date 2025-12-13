@@ -1,11 +1,16 @@
 import React from 'react';
-import { ApolloClient, InMemoryCache, ApolloProvider } from '@apollo/client';
+import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
+import { ApolloProvider } from '@apollo/client/react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import ProjectView from './pages/ProjectView';
 
-const client = new ApolloClient({
+const httpLink = createHttpLink({
   uri: 'http://localhost:8000/graphql',
+});
+
+const client = new ApolloClient({
+  link: httpLink,
   cache: new InMemoryCache({
     typePolicies: {
       Query: {
