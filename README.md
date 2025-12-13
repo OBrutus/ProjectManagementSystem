@@ -1,76 +1,109 @@
 # Project Management System
 
-A simplified project management tool built with Django (Backend) and React (Frontend).
+A simplified, premium-styled project management tool built with Django (Backend) and React (Frontend).
 
 ## Features
-- **Multi-tenancy**: Organizations isolate projects.
-- **Project Management**: Create and track projects.
-- **Task Board**: Kanban-style task management (Todo, In Progress, Done).
-- **GraphQL API**: Powered by Graphene-Django.
-- **Modern UI**: Built with React, TailwindCSS, and Apollo Client.
+- **Multi-tenancy**: Manage multiple organizations with isolated workspaces.
+- **Projects**: Create projects with due dates, descriptions, and status tracking.
+- **Task Board**: Interactive Kanban-style board (Todo, In Progress, Done) for task management.
+- **GraphQL API**: robust API powered by Graphene-Django.
+- **Modern UI**: Polished interface built with React, TypeScript, TailwindCSS, and Apollo Client.
 
 ## Tech Stack
-- **Backend**: Django, Graphene, SQLite (Fallback from Postgres due to env issues).
-- **Frontend**: React, TypeScript, TailwindCSS, Apollo Client.
+- **Backend**: Django, Graphene-Django, SQLite (Development).
+- **Frontend**: React, TypeScript, TailwindCSS, Apollo Client, Vite.
+- **Testing**: Django Test Framework (Backend), Vitest & React Testing Library (Frontend).
 
-## Setup Instructions
+## Quick Start (Recommended)
+
+The easiest way to run the entire stack is using the provided script:
+
+```bash
+./run_e2e.sh
+```
+This will start both the Django backend (port 8000) and Vite frontend (port 5173).
+
+---
+
+## Manual Setup Instructions
 
 ### Prerequisites
 - Python 3.8+
 - Node.js 16+
-- Docker (Optional, disabled in current config)
 
-### Backend Setup
-1. Navigate to `backend`:
-   ```bash
-   cd backend
-   ```
-2. Create virtual environment and install dependencies:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. Run migrations:
-   ```bash
-   python manage.py migrate
-   ```
-4. Start server:
-   ```bash
-   python manage.py runserver
-   ```
-   Backend runs at http://localhost:8000/graphql
+### 1. Backend Setup
+Navigate to the `backend` directory:
+```bash
+cd backend
+```
 
-### Frontend Setup
-1. Navigate to `frontend`:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start dev server:
-   ```bash
-   npm run dev
-   ```
-   Frontend runs at http://localhost:5173
+Create a virtual environment and install dependencies:
+```bash
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## Implementation Notes
-- **Database**: Originally targeted PostgreSQL via Docker, but switched to SQLite for ease of local setup and stability during development.
-- **Auth**: Simple organization selection is used instead of full user authentication (as per "simplified" scope, though User models are present).
-- **Styling**: TailwindCSS is used for rapid UI development.
+Run database migrations:
+```bash
+python manage.py migrate
+```
 
-## API Documentation
-The GraphQL endpoint is at `/graphql`.
-Browsable GraphiQL interface is enabled when `DEBUG=True`.
+Start the development server:
+```bash
+python manage.py runserver
+```
+The GraphQL API will be available at: http://127.0.0.1:8000/graphql
 
-Sample Query:
+### 2. Frontend Setup
+Navigate to the `frontend` directory:
+```bash
+cd frontend
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+Start the development server:
+```bash
+npm run dev
+```
+The application will be running at: http://localhost:5173
+
+## Running Tests
+
+### Backend Tests
+The backend includes unit tests for Models and GraphQL API integration.
+```bash
+cd backend
+# With venv activated:
+python manage.py test projects
+```
+
+### Frontend Tests
+The frontend uses Vitest for component testing.
+```bash
+cd frontend
+npm run test
+# OR
+npx vitest run
+```
+
+## API Usage
+You can explore the API using the GraphiQL interface at `http://localhost:8000/graphql` when the server is running.
+
+**Example Query:**
 ```graphql
 query {
   allOrganizations {
     name
     slug
+    projects {
+        name
+        status
+    }
   }
 }
 ```
