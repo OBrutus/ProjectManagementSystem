@@ -3,7 +3,7 @@ import { gql } from '@apollo/client';
 import { useQuery, useMutation } from '@apollo/client/react';
 import { Link } from 'react-router-dom';
 
-const GET_ORGS = gql`
+export const GET_ORGS = gql`
   query GetOrgs {
     allOrganizations {
       id
@@ -13,7 +13,7 @@ const GET_ORGS = gql`
   }
 `;
 
-const GET_PROJECTS = gql`
+export const GET_PROJECTS = gql`
   query GetProjects($orgSlug: String!) {
     allProjects(organizationSlug: $orgSlug) {
       id
@@ -25,7 +25,7 @@ const GET_PROJECTS = gql`
   }
 `;
 
-const CREATE_PROJECT = gql`
+export const CREATE_PROJECT = gql`
   mutation CreateProject($orgSlug: String!, $name: String!, $description: String) {
     createProject(organizationSlug: $orgSlug, name: $name, description: $description) {
       project {
@@ -36,7 +36,7 @@ const CREATE_PROJECT = gql`
   }
 `;
 
-const CREATE_ORG = gql`
+export const CREATE_ORG = gql`
   mutation CreateOrg($name: String!, $slug: String!, $email: String!) {
     createOrganization(name: $name, slug: $slug, contactEmail: $email) {
       organization {
